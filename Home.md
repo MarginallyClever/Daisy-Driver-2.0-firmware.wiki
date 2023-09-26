@@ -2,7 +2,8 @@
 
 Firmware for the Daisy Driver 2.0, a controller for a robotic actuator.
 
-** App Layout
+## App Layout
+
 - daisyDriver.ino - start() and loop()
 - application.*  - the main application.
 - CANBus.* - CANBus hardware layer wrapper.
