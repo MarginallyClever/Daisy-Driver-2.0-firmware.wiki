@@ -21,6 +21,9 @@ Firmware for the Daisy Driver 2.0, a controller for a robotic actuator.
 - send/receive USB messages in GCODE.
 - control at least 6 actuators through a GCODE serial interface.
 
+## LED wrapper
+
+The LED wrapper remembers the last color set and uses analogWrite() to set the PWM of the RGB components of the LED.
 
 ## 2023-09-26
 I think application should be a base class for server.* and client.*
