@@ -5,29 +5,31 @@ Firmware for the Daisy Driver 2.0, a controller for a robotic actuator.
 ## App Layout
 
 - daisyDriver.ino - start() and loop()
-- application.*  - the main application.
+- client.* - All boards implement CANBus client behavior.
 - CANBus.* - CANBus hardware layer wrapper.
 - CANParser.h - Tool for reading/writing valid CAN packets.
-- config.h - main configuration file
+- config.h - Main configuration file
 - led.* - LED light wrapper.
 - memory.* - EEPROM wrapper.
 - motor.h - TMC2130 stepper driver wrapper.
-- pins.h - hardware definition from Daisy Driver.
+- pins.h - Hardware definition from Daisy Driver.
 - sensor.h - IPS2200 wrapper.
 - serial.h - USB wrapper.
+- server.* - Custom behavior for device with CANbus ID 0.
 
 ## Main application
 
 - send/receive USB messages in GCODE.
 - control at least 6 actuators through a GCODE serial interface.
+- each stepper motor uses TIM8 timer interrupt for step timing.
 
 ## LED wrapper
 
 The LED wrapper remembers the last color set and uses analogWrite() to set the PWM of the RGB components of the LED.
 
-## 2023-09-26
-I think application should be a base class for server.* and client.*
-I want an interrupt on the CANBus receive event to quickly remove messages from the inbox and move them to a larger queue.
+## TODOs
+- An interrupt on the CANBus receive event could quickly move messages to a larger queue.  Currently the interrupt hangs when it exits.  I'm told this is a bug in a core library.
+- Field-oriented-control (FOC) might be one way to get behaviors like push-to-teach, dial detente, etc.
 
 ## Other notes
 
